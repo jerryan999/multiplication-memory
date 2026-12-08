@@ -8,6 +8,7 @@ import {
   type Stage,
 } from "../../game/simulation/mastery";
 import type { DailyState } from "../../game/simulation/daily";
+import { QUESTION_TIME_LIMIT_SECONDS } from "../../game/simulation/timing";
 
 const LEGEND_STAGES: Stage[] = [1, 2, 3, 4];
 
@@ -27,7 +28,6 @@ export function renderHome(
   daily: DailyState,
   progress: Map<string, FactProgress>,
   roundSize: number,
-  limitUnfamiliar: number,
   mistakeCount: number,
   unresolvedCount: number,
 ): string {
@@ -82,7 +82,7 @@ export function renderHome(
         <span class="start-icon">🚀</span>
         <span class="start-text">
           <b>开始考试</b>
-          <small>${roundSize} 题 · 还没记牢的 ${limitUnfamiliar} 秒一题 · 答错的会再考一次</small>
+          <small>${roundSize} 题 · 每题 ${QUESTION_TIME_LIMIT_SECONDS} 秒 · 答错的会再考一次</small>
         </span>
         <span class="start-go">开始 ▶</span>
       </button>

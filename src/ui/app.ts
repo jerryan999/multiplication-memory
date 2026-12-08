@@ -107,14 +107,6 @@ export class App {
         setSettings({ questionsPerRound: Number(id) });
         this.renderSettings();
         break;
-      case "set-unfamiliar":
-        setSettings({ limitUnfamiliar: Number(id) });
-        this.renderSettings();
-        break;
-      case "set-mastered":
-        setSettings({ limitMastered: Number(id) });
-        this.renderSettings();
-        break;
       case "settings-reset":
         resetSettings();
         this.renderSettings();
@@ -160,7 +152,6 @@ export class App {
       getDaily(),
       getAllProgress(),
       settings.questionsPerRound,
-      settings.limitUnfamiliar,
       mistakes.length,
       mistakes.filter((m) => !m.recovered).length,
     );

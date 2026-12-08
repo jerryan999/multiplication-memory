@@ -1,6 +1,6 @@
 import type { Fact } from "../content/facts";
 import { getProgress, recordAnswer, type AnswerOutcome, type Stage } from "./mastery";
-import { timeLimitForStage } from "./timing";
+import { QUESTION_TIME_LIMIT_MS } from "./timing";
 import { isCorrect, makeQuestion, mulberry32, shuffle, type Question, type RNG } from "./questions";
 
 export interface AnswerLog {
@@ -100,8 +100,8 @@ export class PracticeSession {
     const question = makeQuestion(fact, progress.stage, this.rng);
     this.current = question;
     this.asked += 1;
-    // 时限由掌握阶段决定，跟着题目一起下发，避免 UI 自己猜规则
-    this.timeLimitMs = timeLimitForStage(progress.stage);
+    // 所有题目统一限时，跟着题目一起下发，避免 UI 自己猜规则
+    this.timeLimitMs = QUESTION_TIME_LIMIT_MS;
     return this.current;
   }
 
